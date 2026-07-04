@@ -1,0 +1,35 @@
+// crear un entorno virtual e instalar dependencias desde la terminal
+El entorno virtual son las herramientas necesarias para el proyecto, se crea para que esas 
+librerias solo se apliquen en el proyecto actual. Así cada proyecto tiene sus herramientas 
+propias y no se interponen.
+python -m venv venv 
+pip install fastapi uvicorn sqlalchem
+
+//Usamos SQLite pq no necesita ejecutar un motor de base de datos fuera del código 
+//Utilizamos sqlalchemy para interactuar con las tablas de la base de datos como objetos 
+del mismo phyton. Además de que facilita la migración de SQLite a MySQL o cualquier otro servidor
+de base de datos. 
+ORM = Object Relational Mapping 
+El index no es necesario ser explicito en las primary key, pero si en otras columnas si queremos
+ crear indices y faciliar la busqueda
+
+ Después de crear la base de datos, hicimos el archivo de schemas
+ schemas: modelos de Pydantic, que definin los datos que recibe y devuelve la API y validan que sean 
+ correctos, Son como traductores 
+ En resumen: los schemas hacen que la API sea más segura, predecible y fácil de usar.
+
+
+
+
+ FastAPI es un framework para hacer apps web python 
+API REST: forma de comunicar aplicaciones mediante internet (POST/GET/PUT/DELETE)
+    Normaliza cómo se accede a la información
+
+Schema     ¿Qué datos entran y salen de mi API? - Pydantic
+Modelo     ¿Cómo se guardan los datos? - SQLite / sqlalchemy
+SQLite     ¿Dónde se guardan?
+CRUD       ¿Qué operaciones hago?
+FastAPI    ¿Cómo se comunican todos?
+
+endpoints: puntos de acceso a la API, en el proyecto representan una operación, agrgar, actualizar, obtener, etc.
+
