@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agregar Planta | Diario de Jardinería</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="container mt-5">
+
+        <h1 class="text-center mb-4">
+            Registrar nueva planta
+        </h1>
+
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <form id="form-planta">
+
+                    <!-- Foto -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Fotografía
+                        </label>
+
+                        <input type="file" class="form-control" id="foto" accept="image/*">
+
+                    </div>
+
+                    <!-- BUSCADOR -->
+                    <div class="card shadow mb-4">
+                        <div class="card-body">
+                            <h4>Buscar especie</h4>
+                            <div class="input-group">
+
+                                <input id="txtBusqueda" type="text" class="form-control" placeholder="Ej. Aloe">
+
+                                <button type="button" class="btn btn-success" onclick="buscarEspecie()">
+
+                                    Buscar
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RESULTADOS -->
+
+                    <div id="contenedorResultados" class="row">
+
+                    </div>
+
+
+                    <!-- Nombre -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Nombre de la planta
+                        </label>
+
+                        <input type="text" class="form-control" id="planta_nombre" required>
+
+                    </div>
+
+                    <!-- ESPECIE SELECCIONADA -->
+
+                    <div id="especieSeleccionada" class="mt-5" style="display:none;">
+
+                        <div class="card shadow">
+
+                            <div class="card-body">
+
+                                <h3>Especie seleccionada</h3>
+
+                                <img id="imagenSeleccionada" class="img-fluid rounded mb-3" style="max-height:250px;">
+
+                                <h4 id="nombreComun"></h4>
+
+                                <p id="nombreCientifico"></p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="d-flex justify-content-between">
+
+                        <a href="jardin.html" class="btn btn-secondary">
+
+                            Volver al Jardín
+
+                        </a>
+
+                        <button type="submit" class="btn btn-success">
+
+                            Guardar planta
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script_addPlanta.js"></script>
+
+</body>
+
+</html>

@@ -1,3 +1,16 @@
+PLAN DE ACCIÓN
+*Diseñar la base de datos 
+*Crear entorno virtual
+* contruir la base de datos
+* Hacer los schemas: para el funcionamiento de la API interna
+* Hacer el crud
+*endpoints: para el funcionamiento de la API interna
+* frontend
+*APIs externas
+* El resto de las tablas
+
+
+
 // crear un entorno virtual e instalar dependencias desde la terminal
 El entorno virtual son las herramientas necesarias para el proyecto, se crea para que esas 
 librerias solo se apliquen en el proyecto actual. Así cada proyecto tiene sus herramientas 
@@ -32,4 +45,19 @@ CRUD       ¿Qué operaciones hago?
 FastAPI    ¿Cómo se comunican todos?
 
 endpoints: puntos de acceso a la API, en el proyecto representan una operación, agrgar, actualizar, obtener, etc.
+Swagger: Es la documentación interactiva del FastAPI, permite comprobar que todo funcione incluso sin un frontend
+
+Entrar a la carpeta desde la terminal : cd backend, luego
+Se debe iniciar el servidor a través de este comando: uvicorn main:app --reload 
+uvicorn detecta los cambios guardados y reinica el servidor cuando es necesario. 
+Se accede a la documentación swagger: http://127.0.0.1:8000/docs#/ el docs es la parte importante
+Añadimos validaciones de usuario y especie al crear plantas, para evitar que se agreguen si falta uno.
+
+El html, usamos bootstrap, una libreria que facilita el uso de html, css, y js
+Estos se muestran en: http://127.0.0.1:5500, el live server, no sabe nada del backend
+El backend se ejuta en: http://127.0.0.1:5500, recibe las consultas, ejecuta el CRUD, consulta la baseD, y devuelve JSON
+Todo se podría hacer desde un sólo puerto, pero es común y más profecional usar diferentes, y facilida el cambio a frontend 
+más modernos sin alterar el backend
+
+En el html está la estructura general, las divisiones y el formato, pero en js sucede la lógica, la consulta y las respuestas
 

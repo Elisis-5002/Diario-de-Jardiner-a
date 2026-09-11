@@ -32,6 +32,7 @@ class Especie(BaseModel):
     id_especie: int
     nombre_cientifico: str
     nombre_comun: str
+    imagen: Optional[str]
     origen: Optional[str]
     simbolismo: Optional[str]
     usos: Optional[str]
@@ -44,8 +45,8 @@ class Especie(BaseModel):
 
 class PlantaCreate(BaseModel):
     planta_nombre: str
-    usr_id: int
-    id_especie: int
+    usr_id: int  
+    api_ref_id: int
     
 class PlantaResponse(BaseModel):
     planta_id: int

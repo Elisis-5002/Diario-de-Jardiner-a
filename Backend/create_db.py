@@ -1,4 +1,4 @@
-from database import engine, Base
+from Backend.database import engine, Base
 import Modelos
 
 print("Tablas registradas:")

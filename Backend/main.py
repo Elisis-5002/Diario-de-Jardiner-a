@@ -1,14 +1,25 @@
-
-from fastapi import FastAPI, Depends
-from sqlalchemy.orm import Session
-from database import engine
-from Modelos import Base
-
-import CRUD
-import Schemas
-from database import SessionLocal
+from fastapi import FastAPI, Depends, HTTPException 
+from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.orm import Session 
+from Backend import CRUD
+from Backend import Schemas
+from Backend import Modelos
+from Backend.database import engine
+from Backend.database import SessionLocal
+from Backend.Modelos import Base
+from Backend.ServiciosAPI.perenual_service import buscar_planta
 
 app = FastAPI() # crea el servidor
+origins = [
+    "http://127.0.0.1:5500"
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 Base.metadata.create_all(bind=engine)
 
@@ -25,7 +36,7 @@ def obtener_plantas(
 ): 
     return CRUD.obtener_plantas(db)
 
-#CREAR PLANTA
+#Crear planta
 @app.post(
     "/plantas",
     response_model=Schemas.PlantaResponse
@@ -34,11 +45,7 @@ def crear_planta(
     planta: Schemas.PlantaCreate,
     db: Session = Depends(get_db)
 ):
-
-    return CRUD.crear_planta(
-        db=db,
-        planta=planta
-    )
+    return CRUD.crear_planta(db, planta)
 
 #obtener por id
 @app.get(
@@ -87,3 +94,8 @@ def eliminar_planta(
     return {
         "mensaje": "Planta eliminada correctamente."
     }
+
+@app.get("/buscar_especie")
+def buscar_especie(nombre: str):
+
+    return buscar_planta(nombre)

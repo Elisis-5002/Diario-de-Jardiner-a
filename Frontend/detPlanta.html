@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Detalle de Planta</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="planta.css">
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <!-- Botón volver -->
+    <a href="jardin.html"
+       class="btn btn-secondary mb-4">
+         Mi Jardín
+    </a>
+
+    <!-- Información principal -->
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <!-- Fotografía -->
+
+                <div class="col-md-4 text-center">
+
+                    <img
+                        id="foto-principal"
+                        src="img/planta_default.png"
+                        class="img-fluid rounded">
+
+                </div>
+
+                <!-- Información -->
+
+                <div class="col-md-8">
+
+                    <h2 id="nombre-planta">
+
+                        Cargando...
+
+                    </h2>
+
+                    <h5
+                        id="nombre-especie"
+                        class="text-muted">
+
+                    </h5>
+
+                    <hr>
+
+                    <p>
+
+                        <strong>Fecha de registro:</strong>
+                        <span id="fecha"></span>
+
+                    </p>
+
+                    <p>
+
+                        <strong>Origen:</strong>
+
+                        <span id="origen"></span>
+
+                    </p>
+
+                    <p>
+
+                        <strong>Nivel de riego:</strong>
+
+                        <span id="riego"></span>
+
+                    </p>
+
+                    <p>
+
+                        <strong>Nivel de luz:</strong>
+
+                        <span id="luz"></span>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Botones -->
+
+    <div class="mt-4">
+
+        <button class="btn btn-primary">
+
+            Registrar riego
+
+        </button>
+
+        <button class="btn btn-success">
+
+            Agregar nota
+
+        </button>
+
+        <button class="btn btn-warning">
+
+            Agregar fotografía
+
+        </button>
+
+        <button class="btn btn-info">
+
+            Registrar fertilización
+
+        </button>
+
+    </div>
+
+    <!-- Historial de riegos -->
+
+    <div class="card mt-5">
+
+        <div class="card-header">
+
+            Historial de riegos
+
+        </div>
+
+        <div
+            class="card-body"
+            id="lista-riegos">
+
+        </div>
+
+    </div>
+
+    <!-- Notas -->
+
+    <div class="card mt-4">
+
+        <div class="card-header">
+
+            Notas
+
+        </div>
+
+        <div
+            class="card-body"
+            id="lista-notas">
+
+        </div>
+
+    </div>
+
+    <!-- Galería -->
+
+    <div class="card mt-4">
+
+        <div class="card-header">
+
+            Fotografías
+
+        </div>
+
+        <div
+            class="card-body row"
+            id="galeria">
+
+        </div>
+
+    </div>
+
+    <!-- Fertilizaciones -->
+
+    <div class="card mt-4 mb-5">
+
+        <div class="card-header">
+
+            Fertilizaciones
+
+        </div>
+
+        <div
+            class="card-body"
+            id="lista-fertilizaciones">
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script_detPlanta.js"></script>
+
+</body>
+
+</html>

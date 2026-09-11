@@ -7,7 +7,7 @@ from sqlalchemy import DateTime
 from datetime import date
 from sqlalchemy.orm import relationship
 
-from database import Base
+from Backend.database import Base
 
 
 class Usuario(Base):
@@ -34,13 +34,14 @@ class Especie(Base):
     id_especie = Column(Integer, primary_key=True, index=True)
     nombre_cientifico = Column(String(255), unique=True, nullable=False, index=True)
     nombre_comun = Column(String(255))
+    imagen = Column(String(500))
     origen = Column(String(255))
     simbolismo = Column(String(255))
     usos = Column(String(255))
     nivel_riego = Column(String(255))
     nivel_luz = Column(String(255))
     toxicidad = Column(String(255))
-    api_ref_id = Column(String(255))
+    api_ref_id = Column(Integer, unique=True, index=True)
     fecha_cache = Column(DateTime)
 
     plantas = relationship(
@@ -60,7 +61,8 @@ class Planta(Base):
         Integer,
         ForeignKey("usuarios.usr_id"),
         nullable=False,
-        index=True
+        index=True,
+        default=1
     )
 
     id_especie = Column(
